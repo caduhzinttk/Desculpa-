@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resposta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff5f5;
+            color: #4a4a4a;
+        }
+        .love-letter {
+            font-family: 'Dancing Script', cursive;
+        }
+        .heart-beat {
+            animation: heartbeat 1.5s infinite;
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="max-w-2xl w-full bg-white bg-opacity-90 rounded-xl shadow-xl overflow-hidden" data-aos="zoom-in">
+        <div class="p-8 text-center">
+            <div class="flex justify-center mb-6">
+                <div class="heart-beat text-pink-500">
+                    <i data-feather="heart" class="w-16 h-16"></i>
+                </div>
+            </div>
+            
+            <h1 class="text-3xl font-bold text-center text-pink-600 mb-6">Obrigada por suas palavras lindas!</h1>
+            
+            <div class="love-letter text-xl leading-relaxed mb-8">
+                Eu te amo muito também! ❤️<br>
+                Vamos conversar mais e resolver tudo juntos.
+            </div>
+            
+            <div class="flex justify-center">
+                <a href="index.html" class="px-6 py-3 bg-pink-500 hover:bg-pink-600 text-white rounded-full font-medium flex items-center transition-all duration-300">
+                    <i data-feather="arrow-left" class="mr-2"></i>
+                    <span>Voltar para a carta</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        AOS.init();
+        feather.replace();
+        
+        // Confetti effect
+        document.addEventListener('DOMContentLoaded', function() {
+            const colors = ['#ff6b8b', '#ff8fab', '#ffb3c6', '#ffccd5'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.innerHTML = '❤️';
+                    confetti.style.position = 'fixed';
+                    confetti.style.fontSize = Math.random() * 20 + 10 + 'px';
+                    confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.top = -50 + 'px';
+                    confetti.style.left = Math.random() * window.innerWidth + 'px';
+                    confetti.style.zIndex = 9999;
+                    document.body.appendChild(confetti);
+                    
+                    const animation = confetti.animate([
+                        { top: -50 + 'px', transform: 'rotate(0deg)' },
+                        { top: window.innerHeight + 'px', transform: 'rotate(360deg)' }
+                    ], {
+                        duration: Math.random() * 3000 + 2000,
+                        easing: 'cubic-bezier(0.1, 0.8, 0.9, 1)'
+                    });
+                    
+                    animation.onfinish = () => confetti.remove();
+                }, i * 100);
+            }
+        });
+    </script>
+</body>
+</html>

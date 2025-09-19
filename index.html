@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta de Amor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff5f5;
+            color: #4a4a4a;
+        }
+        .love-letter {
+            font-family: 'Dancing Script', cursive;
+        }
+        .heart {
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .envelope {
+            transition: all 0.3s ease;
+        }
+        .envelope:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+    <div id="vanta-bg" class="fixed inset-0 z-0"></div>
+    
+    <div class="relative z-10 max-w-2xl w-full bg-white bg-opacity-90 rounded-xl shadow-xl overflow-hidden" data-aos="fade-up">
+        <div class="p-8">
+            <div class="flex justify-center mb-6">
+                <div class="heart text-pink-500">
+                    <i data-feather="heart" class="w-12 h-12"></i>
+                </div>
+            </div>
+            
+            <h1 class="text-3xl font-bold text-center text-pink-600 mb-6">Para Hillary</h1>
+            
+            <div class="love-letter text-lg leading-relaxed mb-8 whitespace-pre-line">
+                Oi amor, eu quero pedir desculpas por tudo que eu fiz. Eu tô muito triste por não termos ns falado o dia todo, eu sinto muito a sua falta. Eu não consigo ficar sem vc, vc faz parte de mim, eu sinto saudades de vc. Gostaria de ter ficado com vc hoje, Ms tbm gostaria que você entendesse que eu tenho minhas obrigações; mesmo não podendo te dar todo o tempo do mundo, eu ainda tento te buscar na escola, te dar algm coisa, fazer algm comida pra vc, te agradar, sabe? Só quero que entenda que eu tenho minhas obrigações e que ns tem uma vida pela frente. Eu não quero brigar nem nada. Se nós tivéssemos conversado direito desde o início, ns estaríamos melhor agora. Desculpa por tudo, não sei se vai me perdoar depois disso tudo, Ms espero que sim. Eu te amo muito, tá bom? Eu só tava sobre carregado; eu não sou de ferro. Eu tava cansado de muito coisa na cabeça, as vz fico desanimada tbm. Quando chego em casa só quero dar uma descansada, pq eu não consigo descansar direito pelo meu dia. Ms desculpa por não ser o melhor namorado do mundo. Eu te amo muito, meu amor, eu te amo mil milhões.  🤭🤭🤭
+            </div>
+            
+            <div class="flex justify-center">
+                <a href="response.html" class="envelope px-6 py-3 bg-pink-500 hover:bg-pink-600 text-white rounded-full font-medium flex items-center transition-all duration-300">
+                    <i data-feather="mail" class="mr-2"></i>
+                    <span>Responder</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+    <script>
+        AOS.init();
+        feather.replace();
+        
+        VANTA.GLOBE({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0xff6b8b,
+            backgroundColor: 0xfff5f5,
+            size: 0.80
+        });
+        
+        // Floating hearts animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.body;
+            const colors = ['#ff6b8b', '#ff8fab', '#ffb3c6', '#ffccd5'];
+            
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                heart.style.top = Math.random() * 100 + 'vh';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.opacity = 0;
+                heart.style.transform = 'translateY(0)';
+                heart.style.zIndex = 1;
+                container.appendChild(heart);
+                
+                anime({
+                    targets: heart,
+                    opacity: [0, 1],
+                    translateY: [0, -100],
+                    duration: 2000,
+                    easing: 'easeOutQuad',
+                    complete: function() {
+                        heart.remove();
+                    }
+                });
+            }
+            
+            setInterval(createHeart, 300);
+        });
+    </script>
+</body>
+</html>
